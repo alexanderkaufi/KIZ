@@ -28,6 +28,8 @@ Der Rechner prüft nicht vollständig, ob der gesamte Familienbedarf gedeckt ist
 - [Durchführungsanweisung Kinderzuschlag, Stand 20.02.2026](https://www.arbeitsagentur.de/datei/fw-bkgg_ba013284.pdf)
 - [BMAS: Regelbedarfe 2026](https://www.bmas.de/DE/Arbeit/Grundsicherung-fuer-Arbeitsuchende/Leistungen-und-Bedarfe-in-der-Grundsicherung-fuer-Arbeitsuchende/leistungen-und-bedarfe-in-der-grundsicherung-fuer-arbeitsuchende-art.html)
 
-## Gehostete Site
+## Öffentliche Website
 
-[KIZ-Schätzer](https://kiz-schaetzung.alexanderkaufiweb-de.chatgpt.site) (privat).
+[Öffentlichen KIZ-Schätzer öffnen](https://kaufmann-dynamics.de/KIZ/).
+
+GitHub Pages veröffentlicht die statischen Dateien aus `dist`.
