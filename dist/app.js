@@ -210,4 +210,7 @@
   });
 
   renderChildren([{ age: "", income: "0", lives: true, unmarried: true, childBenefit: true }]);
+  document.getElementById("calculate-estimate").disabled = false;
+  form.removeAttribute("inert");
+  document.getElementById("calculator-fallback").hidden = true;
 }());

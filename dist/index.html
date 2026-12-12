@@ -2,6 +2,7 @@
 <html lang="de">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10243d">
     <meta name="description" content="Kinderzuschlag für 2026 unverbindlich einschätzen. Der Rechner erklärt seine Annahmen und verweist auf offizielle Informationen.">
@@ -43,7 +44,8 @@
         <a href="#so-rechnet-es">So rechnet das Modell</a>
       </nav>
 
-      <form class="calculator-layout" id="estimate-form">
+      <p class="step-card" id="calculator-fallback">Wenn der Rechner nicht lädt, nutze den <a href="https://www.arbeitsagentur.de/familie-und-kinder/kinderzuschlag-verstehen/kiz-lotse">offiziellen KiZ-Lotsen der Bundesagentur für Arbeit</a>.</p>
+      <form class="calculator-layout" id="estimate-form" inert>
         <div class="form-sections">
           <section class="step-card" id="haushalt" aria-labelledby="household-title">
             <div class="step-heading">
@@ -114,7 +116,7 @@
           <section class="step-card action-card" aria-label="Schätzung starten">
             <div><h2>Bereit für eine erste Größenordnung?</h2><p>Deine Eingaben werden nur für diese Berechnung im Browser verwendet.</p></div>
             <div class="action-buttons">
-              <button class="button button-primary" type="submit">Schätzung berechnen</button>
+              <button class="button button-primary" type="submit" id="calculate-estimate" disabled>Schätzung berechnen</button>
               <button class="button button-quiet" type="reset">Angaben löschen</button>
             </div>
           </section>
