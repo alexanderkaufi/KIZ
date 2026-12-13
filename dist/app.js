@@ -98,6 +98,27 @@
   }
 
   function updateResult() {
+    const ageFields = Array.from(childrenList.querySelectorAll(".child-age"));
+    const amount = document.getElementById("result-amount");
+    const period = document.getElementById("result-period");
+    const summary = document.getElementById("result-summary");
+    const status = document.getElementById("result-status");
+    const breakdown = document.getElementById("result-breakdown");
+    const resultHeading = document.getElementById("result-title");
+    const incomplete = ageFields.some(function (field) { return !field.validity.valid; });
+
+    status.className = "result-status";
+    period.hidden = incomplete;
+    breakdown.replaceChildren();
+    if (incomplete) {
+      amount.textContent = "—";
+      summary.textContent = "Noch keine Schätzung möglich.";
+      status.textContent = "Gib für jedes eingetragene Kind ein Alter zwischen 0 und 24 Jahren ein.";
+      status.classList.add("status-warning");
+      resultHeading.removeAttribute("aria-label");
+      return;
+    }
+
     const familyType = form.querySelector('input[name="family-type"]:checked').value;
     const singleParent = familyType === "single";
     const threshold = numberValue("threshold-income");
@@ -130,10 +151,7 @@
     const thresholdReached = threshold >= minimum;
     const estimate = thresholdReached && childCount > 0 ? Math.max(0, Math.round(beforeThreshold)) : 0;
 
-    document.getElementById("result-amount").textContent = euro(estimate);
-    const summary = document.getElementById("result-summary");
-    const status = document.getElementById("result-status");
-    status.className = "result-status";
+    amount.textContent = euro(estimate);
 
     if (!childCount) {
       summary.textContent = "Mit den ausgewählten Angaben ist kein Kind für diese Schätzung berücksichtigt.";
@@ -152,15 +170,12 @@
       status.textContent = "Die Mindesteinkommensgrenze ist nach deiner Eingabe erreicht. Der vollständige Anspruch wird hier nicht geprüft.";
     }
 
-    const breakdown = document.getElementById("result-breakdown");
-    breakdown.replaceChildren();
     breakdown.appendChild(addBreakdownRow("Kinder vor Einkommensanrechnung", fullChildMaximum));
     breakdown.appendChild(addBreakdownRow("Minderung durch Kindeseinkommen", childIncomeReduction));
     breakdown.appendChild(addBreakdownRow("Vereinfachter Bedarf der Eltern", parentNeed));
     breakdown.appendChild(addBreakdownRow("Minderung durch Elterneinkommen", parentReduction));
     if (!thresholdReached) breakdown.appendChild(addBreakdownRow("Ergebnis bei nicht erreichter Mindestgrenze", 0));
 
-    const resultHeading = document.getElementById("result-title");
     resultHeading.setAttribute("aria-label", "Mögliche Größenordnung, " + euro(estimate) + " pro Monat");
   }
 
